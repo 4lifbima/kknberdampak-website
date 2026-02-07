@@ -1,26 +1,308 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* =====================================================
+   CSS VARIABLES
+   ===================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #5707f7;
+  --primary-light: #8a2be2;
+  --bg: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-card: #ffffff;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --border: #e9ecef;
+  --shadow: rgba(87, 7, 247, 0.08);
+  --shadow-lg: rgba(87, 7, 247, 0.12);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --bg-secondary: #121212;
+  --bg-card: #1a1a1a;
+  --text-primary: #f0f0f0;
+  --text-secondary: #a0a0a0;
+  --text-muted: #666666;
+  --border: #2a2a2a;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --shadow-lg: rgba(87, 7, 247, 0.15);
+  --glass-bg: rgba(18, 18, 18, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.08);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =====================================================
+   BASE STYLES
+   ===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+}
+
+/* =====================================================
+   COMPONENT STYLES
+   ===================================================== */
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl;
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
+  .glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    @apply rounded-2xl shadow-lg transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3 rounded-xl font-semibold text-sm text-white transition-all duration-300 cursor-pointer;
+    background: var(--primary);
+  }
+
+  .btn-primary:hover {
+    @apply -translate-y-0.5 shadow-lg;
+    box-shadow: 0 8px 30px rgba(87, 7, 247, 0.35);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-7 py-3 rounded-xl font-semibold text-sm transition-all duration-300 cursor-pointer bg-transparent;
+    color: var(--text-primary);
+    border: 1.5px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(87, 7, 247, 0.04);
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider mb-3 px-4 py-1.5 rounded-full;
+    color: var(--primary);
+    background: rgba(87, 7, 247, 0.06);
+    border: 1px solid rgba(87, 7, 247, 0.1);
+  }
+
+  [data-theme="dark"] .section-label {
+    background: rgba(87, 7, 247, 0.12);
+    border-color: rgba(87, 7, 247, 0.2);
+  }
+
+  .nav-link {
+    @apply text-sm font-medium transition-colors duration-200 relative;
+    color: var(--text-secondary);
+  }
+
+  .nav-link:hover {
+    color: var(--primary);
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-0 h-0.5 rounded-full transition-all duration-300;
+    background: var(--primary);
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl text-sm outline-none transition-all duration-200;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(87, 7, 247, 0.1);
+  }
+
+  .form-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .stat-number {
+    @apply text-4xl md:text-5xl font-bold leading-none tracking-tight;
+    color: var(--primary);
+  }
+
+  .team-avatar {
+    @apply w-20 h-20 rounded-2xl flex items-center justify-center font-bold text-2xl text-white flex-shrink-0;
+  }
+
+  .program-icon {
+    @apply w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0;
+  }
+
+  .carousel-dot {
+    @apply w-2 h-2 rounded-full cursor-pointer transition-all duration-300 border-none;
+    background: var(--border);
+  }
+
+  .carousel-dot.active {
+    @apply w-6 rounded;
+    background: var(--primary);
+  }
+}
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+.fade-up {
+  @apply opacity-0 translate-y-8 transition-all duration-700;
+}
+
+.fade-up.visible {
+  @apply opacity-100 translate-y-0;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* =====================================================
+   HERO BLOBS
+   ===================================================== */
+.hero-blob {
+  @apply absolute rounded-full opacity-15;
+  filter: blur(80px);
+}
+
+[data-theme="dark"] .hero-blob {
+  @apply opacity-5;
+}
+
+/* =====================================================
+   THEME TOGGLE
+   ===================================================== */
+.toggle-wrapper {
+  @apply w-14 h-7 rounded-full cursor-pointer relative transition-all duration-300;
+  background: var(--border);
+}
+
+.toggle-wrapper.active {
+  background: var(--primary);
+}
+
+.toggle-knob {
+  @apply w-5 h-5 rounded-full absolute top-1 left-1 flex items-center justify-center transition-transform duration-300 bg-white shadow-md;
+}
+
+.toggle-wrapper.active .toggle-knob {
+  @apply translate-x-7;
+}
+
+/* =====================================================
+   MOBILE MENU
+   ===================================================== */
+.mobile-menu {
+  @apply fixed inset-0 z-[100] p-6 translate-x-full transition-transform duration-300;
+  background: var(--bg);
+}
+
+.mobile-menu.open {
+  @apply translate-x-0;
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+.modal-overlay {
+  @apply fixed inset-0 z-[200] flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 p-5;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+.modal-overlay.active {
+  @apply opacity-100 pointer-events-auto;
+}
+
+.modal-content {
+  @apply max-w-lg w-full max-h-[90vh] overflow-y-auto rounded-2xl p-8 transition-transform duration-300 scale-95 translate-y-5;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.modal-overlay.active .modal-content {
+  @apply scale-100 translate-y-0;
+}
+
+/* =====================================================
+   BACK TO TOP
+   ===================================================== */
+.back-to-top {
+  @apply fixed bottom-6 right-6 w-11 h-11 rounded-xl text-white flex items-center justify-center cursor-pointer border-none opacity-0 translate-y-3 transition-all duration-300 z-50 shadow-lg;
+  background: var(--primary);
+}
+
+.back-to-top.visible {
+  @apply opacity-100 translate-y-0;
+}
+
+.back-to-top:hover {
+  @apply -translate-y-0.5;
+  box-shadow: 0 8px 30px rgba(87, 7, 247, 0.4);
+}
+
+/* =====================================================
+   SCROLLBAR
+   ===================================================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded;
+  background: var(--border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* =====================================================
+   ICONIFY FIX
+   ===================================================== */
+iconify-icon {
+  display: inline-block;
 }
